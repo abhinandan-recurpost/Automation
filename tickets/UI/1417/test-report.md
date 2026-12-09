@@ -201,6 +201,10 @@ The website and both additional test phone values remain saved at the user's req
 
 [Dev3 evidence](evidence/dev3-holiday-24-hour-validation.png), [Google special-hours specification](https://developers.google.com/my-business/reference/businessinformation/rest/v1/accounts.locations#SpecialHourPeriod)
 
+**9 December 2026 retest · FAIL (reproduced).** Signed in to Dev3 as `abhinandan@recurrpost.com` and opened **MT Interiors → Edit business info → Holiday hours** in a fresh session. Added **25 December 2026**, turned off **Closed all day**, selected **Open 24 hours**, and clicked **Save to Google**. The save returned HTTP 200 and the app showed **Your Google Business Profile was updated**. After reloading and reopening the editor, the new row still showed the range `00:00–24:00`. No validation error appeared. Public Google publication was not checked.
+
+Removed only the temporary 25 December row, saved, and reopened the editor to confirm it was gone. The pre-existing 9 and 26 December rows remained. [Retest screenshot](evidence/dev3-holiday-24-hour-retest.png)
+
 ### UI-05 — Temporary closure and restore · PASS in Dev3
 
 1. Confirm the editor shows **Open**, choose **Temporarily closed**, and save.
