@@ -6,10 +6,10 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 
 | Account variable | Display name | Workspace role | Bugs reproduced |
 | --- | --- | --- | --- |
-| `RECURPOST_OWNER_EMAIL` | Abhinandan Tiwari | Account Owner | KANBAN-01, KANBAN-02, KANBAN-04, KANBAN-05, KANBAN-07; configured QA roles for KANBAN-06 |
-| `RECURPOST_PUBLISHER_EMAIL` | Steeve Roggers | Publisher | KANBAN-03, KANBAN-07 |
-| `RECURPOST_WRITER_EMAIL` | Abhinandan | Writer | KANBAN-06 |
-| `RECURPOST_CONTRIBUTOR_EMAIL` | Abhi Tiwari | Contributor | KANBAN-06 |
+| `RECURPOST_OWNER_EMAIL` | Abhinandan Tiwari | Account Owner | KANBAN-01, KANBAN-02, KANBAN-03, KANBAN-04 |
+| `RECURPOST_PUBLISHER_EMAIL` | Steeve Roggers | Publisher | KANBAN-04 |
+| `RECURPOST_WRITER_EMAIL` | Abhinandan | Writer | — |
+| `RECURPOST_CONTRIBUTOR_EMAIL` | Abhi Tiwari | Contributor | — |
 
 ## Findings
 
@@ -27,7 +27,7 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 
 **Suggested wording** — “Client approval is off for this post.”
 
-[Screenshot](evidence/kanban-qa-approval-status.png)
+[Screenshot](evidence/kanban-qa-highlight-01.svg)
 
 ### KANBAN-02 — Transition into review is logged as approved
 
@@ -40,23 +40,9 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 
 **Actual** — The activity entry reads **Approved. Moved to Manager Review.** The board labels the card **Pending review**, and the card still offers **Approve & Schedule**.
 
-[Screenshot](evidence/kanban-qa-approval-status.png)
+[Screenshot](evidence/kanban-qa-highlight-02.svg)
 
-### KANBAN-03 — Queue view retains the Kanban URL
-
-**Account** — `RECURPOST_PUBLISHER_EMAIL` (Publisher).
-
-1. As Publisher, open the QA workspace and select Kanban from the dashboard view picker.
-2. Use the same picker to switch to Queue.
-3. Check the URL and navigate to that same URL in the current tab.
-
-**Expected** — The URL reflects the selected view. A Kanban URL opens the board.
-
-**Actual** — Queue is visible while the URL still ends in `/dashboard#kanban`. Navigating to the same URL leaves Queue visible. A full reload reopens the board and strips the hash.
-
-[Publisher Queue screenshot](evidence/kanban-qa-publisher-queue-hash.png)
-
-### KANBAN-04 — Request Changes names the stage in place of the card
+### KANBAN-03 — Request Changes names the stage in place of the card
 
 **Account and starting state** — `RECURPOST_OWNER_EMAIL` (Account Owner). In **Kanban QA 2026-12-08**, open **QA video upload reproduction** under **Manager Review**. The same result was independently reproduced on **QA owner video** in the same stage.
 
@@ -69,42 +55,9 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 
 **Scope** — The request itself worked. Sending feedback moved the selected test card to Content Creation, displayed **Changes requested**, and kept the feedback in **Activity & Comments**. The fixture was then moved back to Manager Review.
 
-[Request Changes screenshot](evidence/kanban-qa-request-changes.png)
+[Request Changes screenshot](evidence/kanban-qa-highlight-04.svg)
 
-### KANBAN-05 — Keyboard cannot open the Idea reference-media picker
-
-**Account and starting state** — `RECURPOST_OWNER_EMAIL` (Account Owner). Open the Kanban board in **Kanban QA 2026-12-08** in Chrome. No file or existing card is needed.
-
-1. Click **Add Idea**.
-2. Press **Tab** until **Click to upload images or videos** under **Reference Media** has focus.
-3. Press **Enter**, then **Space**.
-4. As a comparison, click the same control with the mouse.
-
-**Expected** — Enter or Space opens **Add Media**, just as a mouse click does.
-
-**Actual** — Enter and Space leave focus on the upload control and keep the **New Idea** form open. Clicking opens **Add Media** immediately.
-
-**Impact** — A keyboard-only user can reach the upload control but cannot open the picker from it.
-
-[Keyboard focus screenshot](evidence/kanban-qa-keyboard-media.png)
-
-### KANBAN-06 — Kanban shows other members’ posts with own-post visibility enabled
-
-**Accounts and starting state** — Owner `RECURPOST_OWNER_EMAIL`, Writer `RECURPOST_WRITER_EMAIL`, and Contributor `RECURPOST_CONTRIBUTOR_EMAIL` in separate browser sessions in **Kanban QA 2026-12-08**. **QA video upload reproduction** is an owner-created post in Manager Review and is assigned to the owner. It is the control card for this check.
-
-1. As Owner, open the workspace's **Members** settings and enable **Members see only their own posts**. Wait for **Your settings have been updated**. Reload the settings and confirm the switch is still on.
-2. In each restricted account's Kanban session, reload the board.
-3. Check **Manager Review** for **QA video upload reproduction**.
-
-**Expected** — The owner-created, owner-assigned post is absent for the Writer and Contributor. The Members setting explicitly says “Writers and contributors see just what they created.”
-
-**Actual** — Both roles still saw the owner’s post in **Manager Review** after reload. Both boards also displayed all seven test cards. The visibility setting was switched back off and its original state verified after reload.
-
-**Scope** — Confirmed on test card visibility in this workspace. Editing, approval and comment access for these roles were outside this case.
-
-[Writer board](evidence/kanban-qa-writer-visibility.png)
-
-### KANBAN-07 — Saving a title from an older Idea dialog silently reverts another user’s saved description
+### KANBAN-04 — Saving a title from an older Idea dialog silently reverts another user’s saved description
 
 **Accounts and starting state** — In **Kanban QA 2026-12-08**, sign in separately as `RECURPOST_OWNER_EMAIL` (Owner) and `RECURPOST_PUBLISHER_EMAIL` (Publisher). As Owner, create an Idea titled **QA owner cross-account edit** with description **QA base description**. Open the Idea in both sessions.
 
@@ -119,7 +72,7 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 
 **Impact** — One teammate can silently lose another teammate's saved work while editing a different field. Reproduced in both save orders on the Ideas column.
 
-[Owner view after the Publisher's save](evidence/kanban-qa-concurrent-edit.png)
+[Owner view after the Publisher's save](evidence/kanban-qa-highlight-07.svg)
 
 ## Additional multi-account cases
 
@@ -130,10 +83,9 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 | MA-03 — Publisher assignment | Owner → Publisher | Open **QA owner image and video**, set **Assigned to** to Steeve Roggers, and save. Reload and reopen it as Publisher. | **Pass.** Board showed **SR**; details showed **Steeve Roggers — Publisher (You)**. [Evidence](evidence/kanban-qa-publisher-assignee.png) |
 | MA-04 — Writer and Contributor assignment | Owner → Writer and Contributor | Assign **QA owner PNG reference** to Abhinandan and **QA Contributor assignment** to Abhi Tiwari. Open each card from its assigned member’s session. | **Pass.** Both details displayed the saved assignee name. |
 | MA-05 — Discard unsaved edits | Publisher | Create **QA Publisher cancel check** with **QA-Bug-Permission**, reopen it, type **QA Publisher unsaved sentinel**, then close without saving and reopen. | **Pass.** Board and reopened dialog kept the original title. [Evidence](evidence/kanban-qa-publisher-cancel.png) |
-| MA-06 — Own-post visibility | Owner, Writer, Contributor | Turn on **Members see only their own posts** and reload both restricted boards. Check the owner-created post in **Manager Review**. | **Fail.** Both restricted roles saw the post. See **KANBAN-06**. |
 | MA-07 — Calendar picker and board routing | Writer, Contributor | Open Calendar’s view picker, then compare it with the board view after loading the Kanban link and refreshing. | **Observed.** Neither picker listed Kanban. A full refresh on the Kanban link opened the board and removed the hash for both roles. A missing picker item alone does not establish the intended role policy. |
 | MA-08 — Save edits on Owner-created cards | Publisher → Owner | As Publisher, save a title change on the Owner’s **QA owner cross-account edit** Idea. On the separate Owner-owned **QA Owner post editor verification** in Content Creation, click **Edit Post**, change the caption to **QA Publisher revised the owner post caption**, and save. Refresh both cards as Owner. | **Save behavior verified.** Title and caption persisted. The post stayed assigned to the Owner, and Activity & Comments showed **Steeve Roggers — Edited**. Whether this permission is intended depends on the Publisher role specification. [Post save evidence](evidence/kanban-qa-publisher-post-save.png) |
-| MA-09 — Separate field edits from two sessions | Owner and Publisher | Open the same Idea in both sessions. Save a description in one session, then save only a title from the other session’s already-open dialog. Verify after reload and repeat with roles reversed. | **Fail.** The title persisted and the description reverted in both directions. See **KANBAN-07**. |
+| MA-09 — Separate field edits from two sessions | Owner and Publisher | Open the same Idea in both sessions. Save a description in one session, then save only a title from the other session’s already-open dialog. Verify after reload and repeat with roles reversed. | **Fail.** The title persisted and the description reverted in both directions. See **KANBAN-04**. |
 
 ## Verified flows
 
@@ -147,3 +99,43 @@ Tested 8–9 December 2026 with Playwright MCP in **Kanban QA 2026-12-08**. Each
 - Applying **Filters → Status → Changes requested** returned the matching card and hid the other cards.
 
 Scheduling, external client approval, and actual publishing were outside the verified flows.
+
+## 9 December 2026 — Kanban QA continuation
+
+Tested on RecurPost staging in **Kanban QA 2026-12-08** using Chrome and Playwright. Each flow started in a fresh browser context. The mobile check used a 390 × 844 Chrome viewport after opening the board.
+
+### Title search and reset — Pass
+
+In separate Owner and Publisher sessions, each board started with 13 cards. The Owner's partial search `qa owner png` matched **QA owner PNG reference**. The Publisher's partial search `video upload reproduction` matched **QA video upload reproduction** in Manager Review. Each session confirmed one match, zero cards for an unmatched query, and all 13 cards after clearing the search.
+
+[Owner search result](evidence/kanban-2026-12-09-search.png)
+
+### Caption search — Observed
+
+As Owner, opened **QA video upload reproduction** and confirmed its caption was **QA unpublished caption**. Entering that exact caption in **Search posts...** returned zero cards. The Publisher's title search found the same post. Confirm the intended search fields before filing caption search as a bug.
+
+[Caption-only search](evidence/kanban-2026-12-09-caption-search.png)
+
+### KANBAN-05 — Unassigned filter hides Ideas marked Unassigned
+
+**Reproduced as Account Owner.** Start with a blank search and a board showing 13 cards. In Ideas, **QA Publisher idea - edited** has the **Unassigned** assignee control.
+
+1. Open **Filters → Status**.
+2. Select **Unassigned** and click **Apply**.
+3. Reopen **Filters → Status**, deselect **Unassigned**, and apply again.
+
+**Expected** — Ideas marked **Unassigned** remain visible when that status is selected.
+
+**Actual** — Applying the filter produced **No posts found** and zero visible cards. Clearing the filter restored all 13 cards, including the unassigned Idea. The missing result reproduced in two separate Owner sessions. This finding covers Ideas in the tested workspace.
+
+[Unassigned Idea before filtering](evidence/kanban-2026-12-09-unassigned-before.png) · [Selected status](evidence/kanban-2026-12-09-unassigned-selected.png) · [Empty result after applying](evidence/kanban-2026-12-09-unassigned-empty.png)
+
+### KANBAN-06 — Idea dialog Close button is clipped at mobile width
+
+**Reproduced as Account Owner in Chrome at 390 × 844.** On the board, open **QA owner PNG reference** from Ideas and wait for its details dialog to settle.
+
+**Expected** — The entire **Close** button fits inside the viewport.
+
+**Actual** — The 38 px button started at `y = -9`, leaving its top 9 px above the viewport. The visible part of the button still dismissed the dialog and returned to Kanban.
+
+[Highlighted mobile Close button](evidence/kanban-2026-12-09-mobile-close-clipped.png)

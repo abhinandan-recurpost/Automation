@@ -1,0 +1,14 @@
+$kind: collection
+name: Kanban staging auth
+description: Checks that unauthenticated read requests are rejected by the staging API.
+auth:
+  type: noauth
+scripts:
+  - type: http:afterResponse
+    code: |-
+      pm.test('HTTP 401', () => pm.response.to.have.status(401));
+      pm.test('JSON reports token_required', () => {
+        const body = pm.response.json();
+        pm.expect(body.status).to.equal(401);
+        pm.expect(body.code).to.equal('token_required');
+      });

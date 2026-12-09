@@ -1,0 +1,10 @@
+$kind: http-request
+method: POST
+url: https://staging.recurpost.com/api/workflow_settings_get
+order: 3000
+body:
+  type: json
+  content: '{}'
+settings:
+  followRedirects: false
+  disableCookies: true

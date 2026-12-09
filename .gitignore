@@ -7,3 +7,4 @@ test-results/
 *.dpapi
 *.dpapi.json
 playwright/.auth/
+/API/.recurpost-api-credentials.local.json

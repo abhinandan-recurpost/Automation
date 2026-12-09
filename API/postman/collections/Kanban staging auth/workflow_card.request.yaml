@@ -1,0 +1,10 @@
+$kind: http-request
+method: POST
+url: https://staging.recurpost.com/api/workflow_card
+order: 2000
+body:
+  type: json
+  content: '{"id": "qa-unused-placeholder"}'
+settings:
+  followRedirects: false
+  disableCookies: true
