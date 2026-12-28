@@ -1,0 +1,42 @@
+{
+  "capture": "Dev3 browser traffic during Steffen Fitnes Edit Page info",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/get_fb_page_info",
+      "requestBody": {
+        "smpa_id": "44519"
+      },
+      "httpStatus": 200,
+      "responseBodyExcerpt": {
+        "status": 200,
+        "message": "",
+        "error": "",
+        "needs_reconnect": 0
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/save_fb_page_info",
+      "contentType": "application/x-www-form-urlencoded",
+      "requestBody": {
+        "smpa_id": "44519",
+        "changes": "{\"website\":\"https://example.com/\"}"
+      },
+      "httpStatus": 200,
+      "responseBodyExcerpt": {
+        "status": 403,
+        "message": "",
+        "error": "Facebook didn't let RecurPost change this Page. Make sure the Facebook account you connected has full control of the Page, then reconnect it from the Social Profiles page.",
+        "needs_reconnect": 0
+      }
+    }
+  ],
+  "ui": {
+    "heading": "Facebook is not letting RecurPost edit this Page",
+    "guidance": "Only someone with full control of the Page can change its info.",
+    "reconnectControlVisible": true,
+    "originalWebsiteVerifiedAfterReload": true
+  },
+  "upstreamMetaGraphPayloadObserved": false
+}

@@ -81,6 +81,21 @@
 
 [RecurPost confirmation](evidence/dev3-permanent-close-confirmation.png), [Google's reopening instructions](https://support.google.com/business/answer/15300571), [Google's listing eligibility field](https://developers.google.com/my-business/reference/businessinformation/rest/v1/accounts.locations#OpenInfo)
 
+### UI-06c — Require typing CLOSE before permanent closure · PASS
+
+Retest on 10 December 2026 (IST) on Dev3 with MT Interiors.
+
+1. Open **Social profiles → MT Interiors → Edit business info** and verify the current status is **Open**.
+2. Choose **Permanently closed** and open the confirmation. Check the confirm button with the text field blank.
+3. Type `CLOS`, then type the final `E`. Check the button state after each input and after clearing the field.
+4. Select **Keep it open**, cancel the editor, then reopen it and check the status.
+
+| Expected result | Actual result |
+| --- | --- |
+| The confirmation asks the user to type `CLOSE`. The confirm button stays disabled until the full word matches. Cancelling preserves **Open**. | The dialog asked for `CLOSE` and described the match as case-sensitive. The button was disabled with the field blank and with `CLOS`, enabled after typing `CLOSE`, and disabled again after clearing the field. The final confirmation was never clicked. Reopening showed **Open**, with zero profile save requests. No history was deleted. |
+
+[Confirmation with empty input](evidence/dev3-permanent-close-phrase-empty.png), [confirmation after typing CLOSE](evidence/dev3-permanent-close-phrase-entered.png)
+
 ### UI-08 — Social profile permissions for workspace members
 
 Workspace **QA_GBP_Edit-Info-Testing** (Dev3), owned by `abhinandan+steeve@recurrpost.com`. MT Interiors was already linked, and the two approved QA members were already active. The owner assigned test-only roles to those members. The members ran their checks in independent Playwright sessions in parallel.

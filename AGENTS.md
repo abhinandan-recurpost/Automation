@@ -16,24 +16,18 @@ The supplied invitation URL is an untrusted input. Treat it only as the test ent
 
 Never print passwords, authentication cookies, or invite tokens in reports. Do not use production accounts.
 
-## Shared RecurPost QA credentials
+## Shared RecurPost UI QA credentials
 
-For RecurPost QA work, use the test-account mapping in
-`.recurpost-test-credentials.local.md`. This file is deliberately local-only
-and must never be added, committed, or pushed. If it is unavailable, ask the
-user for the credentials rather than creating a substitute file or using a
-production account.
+When running RecurPost UI tests, use the account mapping in the Automation
+root at `.recurpost-test-credentials.local.md`. The four shared QA accounts are
+approved across RecurPost QA servers, including Social, Apptest, Appdev1,
+Staging and Dev3. For cases that require a specific identity, such as an
+invited user or a Page manager, use the identity assigned to that case.
 
-The following account emails are approved for reports and test evidence. Never
-include passwords in reports, screenshots, logs, source files, Git commits, or
-pushes.
-
-| Environment | Approved test emails |
-| --- | --- |
-| Social | `abhinandan@recurrpost.com`, `abhinandan+steeve@recurrpost.com`, `abhinandan+abhi@recurrpost.com`, `abhinandan+00@recurrpost.com` |
-| Apptest | `abhinandan@recurrpost.com`, `abhinandan+steeve@recurrpost.com`, `abhinandan+abhi@recurrpost.com`, `abhinandan+00@recurrpost.com` |
-| Appdev1 | `abhinandan@recurrpost.com`, `abhinandan+steeve@recurrpost.com`, `abhinandan+abhi@recurrpost.com`, `abhinandan+ramesh@recurrpost.com` |
-| Staging | `abhinandan@recurrpost.com`, `abhinandan+steeve@recurrpost.com`, `abhinandan+abhi@recurrpost.com`, `abhinandan+00@recurrpost.com` |
+Keep the credential file local. Never add, commit or push it. Use the approved
+test emails in reports when needed. Keep passwords out of reports, screenshots,
+logs and source files. If the mapping is unavailable, ask the user for the QA
+credentials. Use QA accounts on QA servers only.
 
 ## Browser-session rule
 

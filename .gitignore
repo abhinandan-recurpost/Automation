@@ -8,3 +8,4 @@ test-results/
 *.dpapi.json
 playwright/.auth/
 /API/.recurpost-api-credentials.local.json
+/.recurpost-test-credentials.local.md
